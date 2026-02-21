@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Screener</title>
+</head>
+<body>
+
+<h2>Upload Resume & Job Description</h2>
+
+<form id="uploadForm">
+
+  <label>Resume:</label><br>
+  <input type="file" name="resume" accept=".pdf" required /><br><br>
+
+  <label>Job Description:</label><br>
+  <input type="file" name="job" accept=".pdf,.txt" required /><br><br>
+
+  <button type="submit">Analyze</button>
+
+</form>
+
+<h3 id="result"></h3>
+<pre id="content"></pre>
+
+<script>
+  const form = document.getElementById("uploadForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    const response = await fetch("http://localhost:5000/upload", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText = data.message;
+    document.getElementById("content").innerText =
+      "Match Score: " + data.score + "%\n\n" +
+      "Strengths: " + data.strengths + "\n\n" +
+      "Gaps: " + data.gaps;
+  });
+</script>
+
+</body>
+</html>
